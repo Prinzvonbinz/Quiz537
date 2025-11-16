@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Quiz 537</title>
+<style>
+    body {
+        font-family: sans-serif;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .center {
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .fragebox {
+        border: 1px solid black;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        font-size: 1rem;
+    }
+
+    #linkbox {
+        margin-top: 20px;
+        padding: 10px;
+        border: 1px solid black;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="center">
+<h2>Quiz 537</h2>
+
+<div id="quizContainer">
+    <div class="fragebox">
+        <div id="frageText"></div>
+        <br>
+        <input id="antwort" placeholder="Antwort eingeben">
+        <button onclick="check()">Prüfen</button>
+    </div>
+</div>
+
+<div id="linkbox">
+    <p id="linktext"></p>
+</div>
+</div>
+
+<script>
+// ----- Fragen -----
+const fragen = [
+    "Wie heißt das einzige Metall, das bei Raumtemperatur flüssig ist?",
+    "Welcher Planet besitzt den stärksten Wind im Sonnensystem?",
+    "Wie nennt man die Lehre der Zeichen und Symbole?",
+    "Ein Objekt bewegt sich ohne Reibung und ohne äußere Kräfte. Welche physikalische Größe bleibt erhalten?",
+    "Wie nennt man die mathematische Funktion, die jedem Element genau ein anderes zuordnet, sodass jedes genau einmal vorkommt?",
+    "Wie heißt die kleinste bedeutungstragende Einheit der Sprache?",
+    "Ein Teilchen hätte exakten Ort und exakten Impuls gleichzeitig. Welcher grundlegende Satz wäre verletzt?",
+    "Wie heißt das Phänomen, bei dem ein System Ordnung gewinnt, aber insgesamt trotzdem mehr Unordnung entsteht?",
+    "Wie heißt die algebraische Struktur, bei der jede Operation ein inverses Element besitzt und ein neutrales Element existiert?",
+    "Wie nennt man das Universumsmodell mit positiver Krümmung, vergleichbar der Oberfläche einer n-dimensionalen Kugel?"
+];
+
+// ----- Antworten -----
+const antworten = [
+    "quecksilber",
+    "neptun",
+    "semiotik",
+    "impuls",
+    "bijektion",
+    "morphem",
+    "heisenbergsscheunschaerferelation",
+    "negentropie",
+    "gruppe",
+    "geschlossenesuniversum"
+];
+
+let index = 0;
+
+// Datum, ab wann die erste Frage erscheint
+const fragenAktivAb = new Date("2025-12-06");
+
+// Datum, ab wann der Link funktioniert
+const linkAktivAb = new Date("2025-12-06");
+
+// Eingabe normalisieren
+function normalize(text) {
+    return text.toLowerCase().replace(/\s+/g, "");
+}
+
+// Beim Laden prüfen
+window.onload = () => {
+    const jetzt = new Date();
+
+    if (jetzt < fragenAktivAb) {
+        document.getElementById("frageText").innerText = "Noch nicht verfügbar.";
+        document.getElementById("antwort").style.display = "none";
+        document.querySelector("button").style.display = "none";
+    } else {
+        document.getElementById("frageText").innerText = fragen[index];
+    }
+};
+
+// Antwort prüfen
+function check() {
+    const input = normalize(document.getElementById("antwort").value);
+
+    if (input === antworten[index]) {
+        index++;
+
+        if (index >= fragen.length) {
+            finishQuiz();
+            return;
+        }
+
+        document.getElementById("frageText").innerText = fragen[index];
+        document.getElementById("antwort").value = "";
+    }
+}
+
+// Quiz fertig → Link anzeigen
+function finishQuiz() {
+    document.getElementById("quizContainer").innerHTML = "<h3>Alle Fragen gelöst!</h3>";
+    document.getElementById("linkbox").style.display = "block";
+
+    const jetzt = new Date();
+
+    if (jetzt >= linkAktivAb) {
+        document.getElementById("linktext").innerHTML =
+            `<input value="https://prinzvonbinz.github.io/Quiz289/" readonly style="width:100%;">`;
+    } else {
+        document.getElementById("linktext").innerText = "Noch nicht verfügbar.";
+    }
+}
+</script>
+
+</body>
+</html>
